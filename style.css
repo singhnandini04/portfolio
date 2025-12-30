@@ -347,13 +347,15 @@ nav ul li a {
     text-align: center;
 
     z-index: 2;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    /* box-shadow: 0 0 14px rgba(0,0,0,0.25); */
 }
 
 /* Slight rotations for handmade look */
 .plank-1 { transform: rotate(-3deg); }
 .plank-2 { transform: rotate(2deg); }
 .plank-3 { transform: rotate(-2deg); }
+
+
 
 #technical-domains {
     font-family:  'Great Vibes', cursive;
@@ -481,4 +483,107 @@ footer {
     text-align: center;
     padding: 20px;
     color: rgb(8, 8, 8);
+}
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+@media (max-width: 768px) {
+    /* 1. Navbar: Stack links vertically or center them */
+    nav {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .logo {
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+    nav ul {
+        padding: 0;
+    }
+    nav ul li a {
+        padding: 5px 15px;
+        font-size: 24px;
+    }
+    .sticker-lamps {
+        display: none; /* Hide large decorations that block text on mobile */
+    }
+
+    /* 2. Hero Section: Remove rigid padding/positioning */
+    .hero {
+        padding-right: 0; /* Remove the 700px padding */
+        height: auto;
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+    .journal-card {
+        max-width: 90%;
+        min-height: auto;
+        padding: 40px 20px;
+    }
+    .card-content {
+        padding: 60px 10px 20px 10px;
+    }
+    .big-left-sticker {
+        width: 200px; /* Shrink the flower */
+        top: -30px;
+    }
+
+    /* 3. Photo Frame: Move it below the text instead of floating right */
+    .photo-frame {
+        position: relative;
+        right: 0;
+        top: 20px;
+        margin: 0 auto;
+        width: 280px;
+        height: 350px;
+    }
+    .photo-window {
+        width: 210px;
+        height: 230px;
+        top: 38px;
+        left: 25px;
+    }
+
+    /* 4. About Section: Make width flexible */
+    .about-base {
+        width: 95%;
+        padding: 20px;
+    }
+    .about-paper {
+        width: 100%;
+        font-size: 18px;
+    }
+    .about-sticker {
+        width: 200px;
+    }
+
+    /* 5. Signpost (Building & Learning) */
+    .signpost {
+        width: 100%;
+        transform: scale(0.9); /* Shrink slightly to fit screen */
+    }
+    #technical-domains {
+        font-size: 50px;
+    }
+    .plank {
+        width: 280px;
+        font-size: 20px;
+    }
+
+    /* 6. Grid: Change padding */
+    .paper-grid {
+        padding: 40px 20px;
+        grid-template-columns: 1fr; /* Force single column */
+    }
+
+    /* 7. Contact Sticker: Adjust or hide to prevent horizontal scroll */
+    .contact-sticker {
+        display: none; 
+    }
+}
+
+/* Extra small devices (Phones) */
+@media (max-width: 480px) {
+    .logo { font-size: 40px; }
+    .btn { padding: 10px 20px; }
+    .about-paper h2 { padding-left: 0; text-align: center; }
 }
