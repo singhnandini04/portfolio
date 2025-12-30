@@ -1,0 +1,484 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+   
+     position: relative;
+     min-height: 100vh;
+     background: url(base.png) repeat;
+    color: #2b2b2b;
+    overflow-x: hidden;
+    opacity: 9;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+      top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: 60px 60px, 120px 120px, 180px 180px;
+    animation: sparkleMove 18s linear infinite;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+@keyframes sparkle {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 500px 500px, -500px -500px; }
+}
+
+
+/* NAVBAR */
+nav {
+    display: flex;  /* block , inline0 block , none , flex , grid*/
+    justify-content: space-between; /*start , center , space-between , space-around space-evenly*/
+    align-items: center;
+    padding: 20px 50px;
+    padding-top: 50px;;
+}
+.logo {
+        font-family: 'Great Vibes', cursive;
+        font-size: 70px;
+        letter-spacing: 4px;
+        font-weight: 1000;
+        color: rgb(111, 41, 41);
+}
+
+ nav h2 { 
+    font-size: 38px;
+    color: #080808; 
+ } 
+
+ nav ul {
+    list-style: none;
+    display: flex;
+} 
+
+ nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    letter-spacing: 3px;
+    padding: 6px 14px;
+    padding-right: 70px;
+    border-radius: 20px; 
+    color: rgb(111, 41, 41);
+    font-weight: 1000;
+     transition: background 0.3s ease, color 0.3s ease; 
+
+} 
+     nav ul li a:hover {
+      
+        text-shadow:
+        0 0 4px #ffffff,
+        0 0 8px rgba(255,255,255,0.8),
+        0 0 14px rgba(255,255,255,0.6);}
+/* HERO */
+.hero {
+     height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding-right: 700px;
+    padding-bottom: 100px;
+    overflow: visible;
+}
+.photo-frame {
+    position: absolute;
+    right: -150px;
+    top: 300px;
+    width: 320px;
+    height: 420px;
+    z-index: 10;
+    transform: rotate(-2deg);
+    padding-bottom: 100px;
+}
+
+/* FRAME IMAGE */
+.frame-img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* PHOTO CUTOUT WINDOW */
+.photo-window {
+    position: absolute;
+    top: 43px;     /* 🔧 adjust only this */
+    left: 30px;    /* 🔧 adjust only this */
+    width: 240px;
+    height: 270px;
+    overflow: hidden;   /* 🔥 CRITICAL */
+    z-index: 2;
+    border-radius: 12px;
+      transform:  rotate(-5deg);
+}
+
+/* PHOTO INSIDE */
+.photo-window img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /* 🔥 THIS fixes sizing */
+    object-position: center;
+    display: block;
+   
+}
+.journal-card {
+    background: url(hero.png) repeat;/* journal brown */
+    padding: 60px 60px;
+    max-width: 500px;
+    min-height: 500px;
+    border-radius: 5px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    position: relative;
+    /* transform: rotate(-2.5deg); */
+      display: flex;
+    align-items: flex-start;
+}
+.card-content {
+    width: 100%;
+    /* text-align: left; */
+    z-index: 2;
+
+    /* THIS IS THE FIX */
+     padding-left: 50px;   /* reserves space for flower */
+     padding-right: 30px; 
+     padding-top: 100px;
+}
+
+.big-left-sticker {
+    position:absolute;          /* stays on screen */
+    left: -5px;              /* pushes it slightly outside */
+    top: -50px;
+    width: 400px;             /* BIG SIZE */
+    transform: rotate(9deg); /* sticker vibe */
+    z-index: 5;
+    opacity: 0.98;
+    pointer-events: none;     /* no blocking clicks */
+}
+/* .name{
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;} */
+
+/* .hero span {
+    color: #fff;
+    letter-spacing: 3px;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ff80bf,
+        0 0 40px #f9149d;
+} */
+
+.btn {
+    display: inline-block;
+      margin-top: 0px;
+    padding: 12px 30px;
+    background-image: url("banner-removebg-preview.png");
+    background-repeat: no-repeat;
+    background-size: cover;        /* or contain */
+    background-position: center;
+
+    color: #000;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+.btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    /* box-shadow: 0 0 15px rgba(255, 26, 166, 0.6); */
+}
+
+
+ .sticker {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+}
+.sticker-butterfly { 
+    top: 130px;
+    right: 10px;
+    width: 120px;
+    transform: rotate(-8deg);
+    opacity: 0.9;
+}
+.sticker-lamps {
+    position: absolute;
+    top: -20px;
+
+    right: -60px;   /* ⬅️ KEY: push into right wall */
+
+    width: 350px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.sticker-wall-lamp {
+    top: 10px;
+    right: -27px;    /* slightly outside edge */
+    width: 140px;
+}
+
+/* SECTIONS */
+.section {
+    padding: 70px 100px;
+    padding-top: 150px;;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+.about-base {
+    background: url(about.png) repeat;   /* brown journal paper */
+    width: 600px;
+    min-height: 350px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 6px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+  
+    position: relative;
+}
+.about-paper {
+    background: #fdfaf5; /* soft cream paper */
+    width: 80%;
+    padding: 35px 40px;
+ 
+    margin: 20px auto;
+    border-radius: 4px;
+
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    line-height: 1.8;
+
+    box-shadow:
+        0 8px 15px rgba(0,0,0,0.15),
+        inset 0 0 10px rgba(0,0,0,0.05);
+
+    transform: rotate(-1.5deg); /* scrapbook feel */
+}
+.about-paper h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    margin-bottom: 15px;
+    padding-left: 80px;
+}
+.about-sticker {
+    position: absolute;
+    /* right: 20px;
+    bottom: 20px;
+    width: 120px; */
+      top: -1px;        /* ⬅️ move to top */
+    left: -10px;      /* ⬅️ right corner */
+    width: 320px;
+    /* transform: rotate(-1deg); */
+    pointer-events: none;
+
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
+}
+.project-card,
+.skills span {
+    background: rgba(234, 229, 232, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow:
+        0 10px 30px rgba(18, 17, 17, 0.4),
+        inset 0 0 10px rgba(255,255,255,0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.project-card:hover,
+.skills span:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow:
+        0 20px 40px rgba(31, 30, 31, 0.6),
+        0 0 20px rgba(30, 28, 29, 0.9);}
+.signboard-section {
+    text-align: center;
+}
+
+/* Container */
+.signpost {
+    position: relative;
+    width: 420px;
+    margin: 80px auto;
+}
+
+/* Vertical wooden pole */
+.post {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 360px;
+    background: url("wood-pole.png") center/cover no-repeat;
+    z-index: 1;
+}
+
+/* Wooden planks */
+.plank {
+    position: relative;
+    margin: 25px auto;
+    padding: 18px 30px;
+    width: 320px;
+
+    background: url("wood-plank.png") center/cover no-repeat;
+    /* font-family: 'Poppins', sans-serif; */
+    font-family:  'Great Vibes', cursive;
+    font-size: 25px;
+    font-weight: 600;
+    color: #4a2c1a;
+    text-align: center;
+
+    z-index: 2;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* Slight rotations for handmade look */
+.plank-1 { transform: rotate(-3deg); }
+.plank-2 { transform: rotate(2deg); }
+.plank-3 { transform: rotate(-2deg); }
+
+#technical-domains {
+    font-family:  'Great Vibes', cursive;
+    font-size: 90px;
+    font-weight: 600; 
+    color: #4a2c1a;
+}
+.signpost {
+    position: relative;
+}
+
+/* 🌿 Grass sticker */
+.grass-sticker {
+    position: absolute;
+    top: 250px;              /* overlaps pole */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140%;
+    z-index: 3;
+    pointer-events: none;
+}
+.paper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+
+  padding: 80px 100px;
+}
+
+/* brown paper card */
+.paper-card {
+  background: url("hero.png") repeat; /* your brown paper image */
+  padding: 35px 30px;
+
+  border-radius: 10px;
+  box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+
+  position: relative;
+}
+
+/* headings */
+.paper-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+/* lists */
+.paper-card ul {
+  padding-left: 18px;
+}
+
+.paper-card li {
+  margin-bottom: 8px;
+}
+
+/* project cards inside paper */
+.paper-card .project-card {
+  background: rgba(255,255,255,0.4);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+/* CONTACT SECTION */
+#contact {
+  padding-top: 120px;
+}
+
+/* brown paper card */
+.contact-card {
+  background: url("hero.png") repeat;   /* same brown paper */
+  max-width: 700px;
+  margin: auto;
+  padding: 40px 50px;
+
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+
+  text-align: center;
+}
+
+/* heading */
+.contact-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  margin-bottom: 20px;
+  color: #4a2c1a;
+}
+
+/* email text */
+.contact-email {
+  font-size: 18px;
+  margin-bottom: 18px;
+  color: #2b2b2b;
+}
+
+/* links row */
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 18px;
+}
+
+/* links */
+.contact-links a {
+  color: #4a2c1a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact-links a:hover {
+  text-decoration: underline;
+}
+.contact-sticker {
+  position: absolute;
+  right:   360px;
+  bottom: 150px;
+  width: 120px;
+  pointer-events: none;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: rgb(8, 8, 8);
+}
