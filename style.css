@@ -4,6 +4,10 @@
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
 }
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
 body {
    
      position: relative;
@@ -164,7 +168,7 @@ nav ul li a {
 
 .big-left-sticker {
     position:absolute;          /* stays on screen */
-    left: -5px;              /* pushes it slightly outside */
+    left: 25px;              /* pushes it slightly outside */
     top: -50px;
     width: 400px;             /* BIG SIZE */
     transform: rotate(9deg); /* sticker vibe */
